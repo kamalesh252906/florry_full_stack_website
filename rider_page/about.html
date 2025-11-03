@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Florry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <span class="logo-icon">🌺</span>
+                <span class="logo-text">Florry</span>
+            </div>
+            
+            <div class="header-actions">
+                <button class="icon-btn" onclick="window.location.href='cart.html'">
+                    🛒
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="icon-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-btn" onclick="toggleMenu()">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html">🏠 Home</a>
+            <a href="orders.html">📦 Your Orders</a>
+            <a href="support.html">💬 Support</a>
+            <a href="help.html">❓ Help</a>
+            <a href="about.html" class="active">ℹ️ About Us</a>
+        </nav>
+    </div>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-hero">
+                <h1>🌺 About Florry</h1>
+                <p class="tagline">Spreading Happiness, One Bloom at a Time</p>
+            </div>
+
+            <div class="about-content">
+                <div class="story-section">
+                    <h2>Our Story</h2>
+                    <p>Florry was born from a simple idea: everyone deserves fresh, beautiful flowers delivered quickly to their doorstep. Founded in 2024, we've revolutionized flower delivery by combining the freshest blooms with lightning-fast service.</p>
+                    <p>What started as a small local service has grown into a trusted quick commerce platform, delivering happiness across multiple cities. Our commitment to quality and speed has made us the go-to choice for flower lovers everywhere.</p>
+                </div>
+
+                <div class="mission-vision">
+                    <div class="mv-card">
+                        <div class="mv-icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>To make fresh, premium quality flowers accessible to everyone through ultra-fast delivery and exceptional customer service.</p>
+                    </div>
+                    <div class="mv-card">
+                        <div class="mv-icon">👁️</div>
+                        <h3>Our Vision</h3>
+                        <p>To become India's most loved flower delivery platform, spreading joy and brightening lives one bouquet at a time.</p>
+                    </div>
+                </div>
+
+                <div class="values-section">
+                    <h2>Our Values</h2>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <span class="value-icon">🌸</span>
+                            <h4>Quality First</h4>
+                            <p>Only the freshest flowers make it to your doorstep</p>
+                        </div>
+                        <div class="value-card">
+                            <span class="value-icon">⚡</span>
+                            <h4>Speed Matters</h4>
+                            <p>Quick commerce means your flowers arrive fresh and fast</p>
+                        </div>
+                        <div class="value-card">
+                            <span class="value-icon">💚</span>
+                            <h4>Customer Love</h4>
+                            <p>Your satisfaction is our top priority</p>
+                        </div>
+                        <div class="value-card">
+                            <span class="value-icon">🤝</span>
+                            <h4>Trust & Reliability</h4>
+                            <p>We deliver on our promises, every single time</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-showcase">
+                    <h2>Florry in Numbers</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">10,000+</div>
+                            <div class="stat-label">Happy Customers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Delivery Riders</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Cities Covered</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">15 Min</div>
+                            <div class="stat-label">Avg Delivery Time</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-section">
+                    <h2>Why Choose Florry?</h2>
+                    <div class="benefits-list">
+                        <div class="benefit-row">
+                            <span class="check-icon">✓</span>
+                            <p><strong>100% Fresh Guarantee:</strong> We source directly from farms daily</p>
+                        </div>
+                        <div class="benefit-row">
+                            <span class="check-icon">✓</span>
+                            <p><strong>Lightning Fast Delivery:</strong> Most orders delivered within 2 hours</p>
+                        </div>
+                        <div class="benefit-row">
+                            <span class="check-icon">✓</span>
+                            <p><strong>Wide Selection:</strong> From roses to orchids, we have it all</p>
+                        </div>
+                        <div class="benefit-row">
+                            <span class="check-icon">✓</span>
+                            <p><strong>Easy Payment:</strong> COD and Pay Later options available</p>
+                        </div>
+                        <div class="benefit-row">
+                            <span class="check-icon">✓</span>
+                            <p><strong>24/7 Support:</strong> Our team is always here to help</p>
+                        </div>
+                        <div class="benefit-row">
+                            <span class="check-icon">✓</span>
+                            <p><strong>Secure Platform:</strong> Your data is safe with us</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h2>Ready to Experience Florry?</h2>
+                    <p>Join thousands of happy customers who trust us for their flower needs</p>
+                    <button class="cta-btn" onclick="window.location.href='index.html'">
+                        Start Shopping
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>🌺 Florry</h3>
+                <p>Fresh flowers delivered at lightning speed</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="orders.html">Your Orders</a>
+                <a href="support.html">Support</a>
+                <a href="help.html">Help Center</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📞 1800-FLORRY</p>
+                <p>📧 support@florry.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Florry. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Portal - Florry</title>
+    <link rel="stylesheet" href="rider-style.css">
+</head>
+<body>
+    <div class="rider-container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="logo">
+                <span class="logo-icon">🌺</span>
+                <h1>Florry</h1>
+            </div>
+            <div class="panel-content">
+                <h2>🏍️ Rider Portal</h2>
+                <p>Join our delivery team and earn while spreading happiness</p>
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">💰</span>
+                        <h3>Good Earnings</h3>
+                        <p>Competitive pay per delivery</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">⏰</span>
+                        <h3>Flexible Hours</h3>
+                        <p>Work on your schedule</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">📱</span>
+                        <h3>Easy App</h3>
+                        <p>Simple to use rider app</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="auth-box">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('login')">Login</button>
+                    <button class="tab" onclick="switchTab('signup')">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <div class="form-section active" id="login-section">
+                    <h2>Welcome Back!</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <label>Phone Number or Email</label>
+                            <input type="text" id="login-user" placeholder="Enter phone or email" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" id="login-password" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Login to Dashboard</button>
+                    </form>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="form-section" id="signup-section">
+                    <h2>Join as Rider</h2>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="input-group">
+                            <label>Full Name <span>*</span></label>
+                            <input type="text" id="rider-name" placeholder="Your full name" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Phone Number <span>*</span></label>
+                            <input type="tel" id="rider-phone" placeholder="10 digit number" maxlength="10" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Email <span>*</span></label>
+                            <input type="email" id="rider-email" placeholder="your@email.com" required>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>City <span>*</span></label>
+                                <select id="rider-city" required>
+                                    <option value="">Select City</option>
+                                    <option value="Chennai">Chennai</option>
+                                    <option value="Coimbatore">Coimbatore</option>
+                                    <option value="Madurai">Madurai</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Pune">Pune</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Vehicle Type <span>*</span></label>
+                                <select id="vehicle-type" required>
+                                    <option value="">Select</option>
+                                    <option value="bike">Bike</option>
+                                    <option value="scooter">Scooter</option>
+                                    <option value="bicycle">Bicycle</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Password <span>*</span></label>
+                            <input type="password" id="rider-password" placeholder="Minimum 6 characters" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Confirm Password <span>*</span></label>
+                            <input type="password" id="rider-confirm" placeholder="Re-enter password" required>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Create Account</button>
+                        <p class="note">* KYC verification required after signup</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="rider-auth.js"></script>
+</body>
+</html>

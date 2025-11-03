@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Florry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <span class="logo-icon">🌺</span>
+                <span class="logo-text">Florry</span>
+            </div>
+            
+            <div class="header-actions">
+                <button class="icon-btn" onclick="window.location.href='cart.html'">
+                    🛒
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="icon-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-btn" onclick="toggleMenu()">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html">🏠 Home</a>
+            <a href="orders.html">📦 Your Orders</a>
+            <a href="support.html" class="active">💬 Support</a>
+            <a href="help.html">❓ Help</a>
+            <a href="about.html">ℹ️ About Us</a>
+        </nav>
+    </div>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <!-- Support Section -->
+    <section class="support-section">
+        <div class="container">
+            <h1>💬 Customer Support</h1>
+            <p class="subtitle">We're here to help! Get in touch with us.</p>
+
+            <div class="support-content">
+                <div class="contact-methods">
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h3>Call Us</h3>
+                        <p>1800-FLORRY (Toll Free)</p>
+                        <p>Mon-Sun: 24/7 Available</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email Us</h3>
+                        <p>support@florry.com</p>
+                        <p>Response within 2 hours</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-icon">💬</div>
+                        <h3>Live Chat</h3>
+                        <p>Chat with our team</p>
+                        <button class="chat-btn">Start Chat</button>
+                    </div>
+                </div>
+
+                <div class="support-form-container">
+                    <h2>Send us a Message</h2>
+                    <form class="support-form" onsubmit="submitSupport(event)">
+                        <div class="input-group">
+                            <label>Your Name</label>
+                            <input type="text" placeholder="Enter your name" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Order ID (Optional)</label>
+                            <input type="text" placeholder="FLR123456789">
+                        </div>
+                        <div class="input-group">
+                            <label>Subject</label>
+                            <select required>
+                                <option value="">Select issue type</option>
+                                <option value="order">Order Related</option>
+                                <option value="delivery">Delivery Issue</option>
+                                <option value="quality">Product Quality</option>
+                                <option value="payment">Payment Issue</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Message</label>
+                            <textarea rows="5" placeholder="Describe your issue..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>🌺 Florry</h3>
+                <p>Fresh flowers delivered at lightning speed</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="orders.html">Your Orders</a>
+                <a href="support.html">Support</a>
+                <a href="help.html">Help Center</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📞 1800-FLORRY</p>
+                <p>📧 support@florry.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Florry. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function submitSupport(e) {
+            e.preventDefault();
+            alert('Thank you! Your message has been sent. We\'ll respond within 2 hours.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

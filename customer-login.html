@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login - Florry</title>
+    <link rel="stylesheet" href="auth-style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="back-link">
+                <a href="landing.html">← Back to Home</a>
+            </div>
+            <div class="auth-brand">
+                <span class="brand-icon">🌺</span>
+                <h1>Florry</h1>
+                <p>Customer Portal</p>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-form-box">
+                <h2>Customer Login</h2>
+                <p class="subtitle">Welcome back! Login to continue shopping</p>
+
+                <form onsubmit="handleCustomerLogin(event)">
+                    <div class="input-group">
+                        <label>Email or Phone Number</label>
+                        <input type="text" id="login-user" placeholder="Enter email or phone" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" placeholder="Enter password" required>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn customer-btn">Login</button>
+                </form>
+
+                <div class="switch-auth">
+                    <p>Don't have an account? <a href="customer-signup.html">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleCustomerLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('login-user').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (user && password) {
+                localStorage.setItem('customerLoggedIn', 'true');
+                localStorage.setItem('customerName', user);
+                alert('Login successful! Welcome back!');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

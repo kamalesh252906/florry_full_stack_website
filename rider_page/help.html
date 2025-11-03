@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - Florry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <span class="logo-icon">🌺</span>
+                <span class="logo-text">Florry</span>
+            </div>
+            
+            <div class="header-actions">
+                <button class="icon-btn" onclick="window.location.href='cart.html'">
+                    🛒
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="icon-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-btn" onclick="toggleMenu()">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="index.html">🏠 Home</a>
+            <a href="orders.html">📦 Your Orders</a>
+            <a href="support.html">💬 Support</a>
+            <a href="help.html" class="active">❓ Help</a>
+            <a href="about.html">ℹ️ About Us</a>
+        </nav>
+    </div>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <!-- Help Section -->
+    <section class="help-section">
+        <div class="container">
+            <h1>❓ Help Center</h1>
+            <p class="subtitle">Find answers to frequently asked questions</p>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I place an order?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>1. Browse our flower collection on the home page</p>
+                        <p>2. Click "Add to Cart" on your favorite flowers</p>
+                        <p>3. Go to cart and click "Proceed to Checkout"</p>
+                        <p>4. Fill in delivery details and choose payment method</p>
+                        <p>5. Place your order!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What payment methods do you accept?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We accept:</p>
+                        <p>• Cash on Delivery (COD)</p>
+                        <p>• Pay Later (Payment link sent via email/SMS)</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How long does delivery take?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer lightning-fast delivery!</p>
+                        <p>• Standard: 2-4 hours</p>
+                        <p>• Express: 1-2 hours</p>
+                        <p>• Same Day: Before 10 PM if ordered before 6 PM</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I track my order?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! Go to "Your Orders" section in the menu to track your order status in real-time.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if I receive damaged flowers?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We guarantee fresh flowers! If you receive damaged products:</p>
+                        <p>1. Take a photo immediately</p>
+                        <p>2. Contact support within 2 hours of delivery</p>
+                        <p>3. We'll arrange a free replacement or full refund</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I cancel my order?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, you can cancel:</p>
+                        <p>• Within 30 minutes of placing order: Full refund</p>
+                        <p>• After 30 minutes but before dispatch: 50% refund</p>
+                        <p>• After dispatch: No cancellation</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Do you deliver to all areas?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We currently deliver to major cities in Tamil Nadu and select metro cities. Check availability by entering your pincode during checkout.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I become a delivery rider?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>1. Go to Rider Portal</p>
+                        <p>2. Sign up with your details</p>
+                        <p>3. Complete KYC verification</p>
+                        <p>4. Wait for approval (24-48 hours)</p>
+                        <p>5. Start delivering and earning!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="still-need-help">
+                <h2>Still need help?</h2>
+                <p>Our support team is here 24/7</p>
+                <button class="contact-support-btn" onclick="window.location.href='support.html'">
+                    Contact Support
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>🌺 Florry</h3>
+                <p>Fresh flowers delivered at lightning speed</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="orders.html">Your Orders</a>
+                <a href="support.html">Support</a>
+                <a href="help.html">Help Center</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📞 1800-FLORRY</p>
+                <p>📧 support@florry.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Florry. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleFAQ(button) {
+            const faqItem = button.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.faq-icon').textContent = '+';
+            });
+            
+            // Open clicked FAQ
+            if (!isActive) {
+                faqItem.classList.add('active');
+                button.querySelector('.faq-icon').textContent = '−';
+            }
+        }
+    </script>
+</body>
+</html>

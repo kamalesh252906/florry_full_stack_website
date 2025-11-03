@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Verification - Florry Rider</title>
+    <link rel="stylesheet" href="rider-style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="kyc-header">
+        <div class="logo">
+            <span class="logo-icon">🌺</span>
+            <h2>Florry Rider Portal</h2>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <!-- KYC Container -->
+    <div class="kyc-container">
+        <div class="kyc-content">
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active" id="step-1">
+                    <div class="step-number">1</div>
+                    <p>Personal Info</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step-2">
+                    <div class="step-number">2</div>
+                    <p>Documents</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step-3">
+                    <div class="step-number">3</div>
+                    <p>Vehicle Info</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" id="step-4">
+                    <div class="step-number">4</div>
+                    <p>Verification</p>
+                </div>
+            </div>
+
+            <!-- KYC Form -->
+            <div class="kyc-form">
+                <h1>Complete Your KYC</h1>
+                <p class="kyc-subtitle">Please provide the following information to start delivering</p>
+
+                <form id="kyc-form" onsubmit="submitKYC(event)">
+                    <!-- Step 1: Personal Information -->
+                    <div class="kyc-section active" id="section-1">
+                        <h3>📋 Personal Information</h3>
+                        
+                        <div class="input-group">
+                            <label>Date of Birth <span>*</span></label>
+                            <input type="date" id="dob" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Complete Address <span>*</span></label>
+                            <textarea id="address" rows="3" placeholder="House/Flat No, Street, Landmark" required></textarea>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>City <span>*</span></label>
+                                <input type="text" id="kyc-city" placeholder="Your city" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Pincode <span>*</span></label>
+                                <input type="text" id="pincode" placeholder="6 digits" maxlength="6" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Emergency Contact Number <span>*</span></label>
+                            <input type="tel" id="emergency-contact" placeholder="10 digit number" maxlength="10" required>
+                        </div>
+
+                        <button type="button" class="next-btn" onclick="nextStep(2)">Next Step →</button>
+                    </div>
+
+                    <!-- Step 2: Documents -->
+                    <div class="kyc-section" id="section-2">
+                        <h3>📄 Identity Documents</h3>
+                        
+                        <div class="input-group">
+                            <label>Aadhaar Number <span>*</span></label>
+                            <input type="text" id="aadhaar" placeholder="12 digit Aadhaar number" maxlength="12" required>
+                        </div>
+
+                        <div class="file-upload">
+                            <label>Upload Aadhaar Card (Front) <span>*</span></label>
+                            <div class="upload-box">
+                                <input type="file" id="aadhaar-front" accept="image/*,.pdf" required onchange="previewFile(this, 'aadhaar-front-preview')">
+                                <div class="upload-placeholder" id="aadhaar-front-preview">
+                                    📤 Click to upload or drag file
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="file-upload">
+                            <label>Upload Aadhaar Card (Back) <span>*</span></label>
+                            <div class="upload-box">
+                                <input type="file" id="aadhaar-back" accept="image/*,.pdf" required onchange="previewFile(this, 'aadhaar-back-preview')">
+                                <div class="upload-placeholder" id="aadhaar-back-preview">
+                                    📤 Click to upload or drag file
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>PAN Number <span>*</span></label>
+                            <input type="text" id="pan" placeholder="10 character PAN number" maxlength="10" required style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="file-upload">
+                            <label>Upload PAN Card <span>*</span></label>
+                            <div class="upload-box">
+                                <input type="file" id="pan-card" accept="image/*,.pdf" required onchange="previewFile(this, 'pan-preview')">
+                                <div class="upload-placeholder" id="pan-preview">
+                                    📤 Click to upload or drag file
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kyc-buttons">
+                            <button type="button" class="back-btn" onclick="prevStep(1)">← Back</button>
+                            <button type="button" class="next-btn" onclick="nextStep(3)">Next Step →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Vehicle Information -->
+                    <div class="kyc-section" id="section-3">
+                        <h3>🏍️ Vehicle Information</h3>
+                        
+                        <div class="input-group">
+                            <label>Driving License Number <span>*</span></label>
+                            <input type="text" id="license-number" placeholder="DL number" required>
+                        </div>
+
+                        <div class="file-upload">
+                            <label>Upload Driving License <span>*</span></label>
+                            <div class="upload-box">
+                                <input type="file" id="license-file" accept="image/*,.pdf" required onchange="previewFile(this, 'license-preview')">
+                                <div class="upload-placeholder" id="license-preview">
+                                    📤 Click to upload or drag file
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Vehicle Registration Number <span>*</span></label>
+                            <input type="text" id="vehicle-reg" placeholder="TN01AB1234" required style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="file-upload">
+                            <label>Upload RC Book <span>*</span></label>
+                            <div class="upload-box">
+                                <input type="file" id="rc-book" accept="image/*,.pdf" required onchange="previewFile(this, 'rc-preview')">
+                                <div class="upload-placeholder" id="rc-preview">
+                                    📤 Click to upload or drag file
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Vehicle Insurance Policy Number <span>*</span></label>
+                            <input type="text" id="insurance-number" placeholder="Insurance policy number" required>
+                        </div>
+
+                        <div class="file-upload">
+                            <label>Upload Insurance Copy <span>*</span></label>
+                            <div class="upload-box">
+                                <input type="file" id="insurance-file" accept="image/*,.pdf" required onchange="previewFile(this, 'insurance-preview')">
+                                <div class="upload-placeholder" id="insurance-preview">
+                                    📤 Click to upload or drag file
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kyc-buttons">
+                            <button type="button" class="back-btn" onclick="prevStep(2)">← Back</button>
+                            <button type="button" class="next-btn" onclick="nextStep(4)">Next Step →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Review & Submit -->
+                    <div class="kyc-section" id="section-4">
+                        <h3>✅ Review & Submit</h3>
+                        
+                        <div class="review-section">
+                            <h4>Personal Information</h4>
+                            <p id="review-personal"></p>
+                        </div>
+
+                        <div class="review-section">
+                            <h4>Documents Uploaded</h4>
+                            <ul id="review-documents"></ul>
+                        </div>
+
+                        <div class="review-section">
+                            <h4>Vehicle Information</h4>
+                            <p id="review-vehicle"></p>
+                        </div>
+
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">
+                                I confirm that all information provided is accurate and I agree to Florry's 
+                                <a href="#">Terms & Conditions</a>
+                            </label>
+                        </div>
+
+                        <div class="kyc-buttons">
+                            <button type="button" class="back-btn" onclick="prevStep(3)">← Back</button>
+                            <button type="submit" class="submit-kyc-btn">Submit for Verification</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="kyc-success-modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2>KYC Submitted Successfully!</h2>
+            <p>Your documents are under verification. You'll receive an email within 24-48 hours.</p>
+            <div class="info-box">
+                <p><strong>What's Next?</strong></p>
+                <p>✅ Document verification (24-48 hours)</p>
+                <p>✅ Background check</p>
+                <p>✅ Training session link</p>
+                <p>✅ Start earning!</p>
+            </div>
+            <button class="modal-btn" onclick="goToDashboard()">Go to Dashboard</button>
+        </div>
+    </div>
+
+    <script src="rider-kyc.js"></script>
+</body>
+</html>
